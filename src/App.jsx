@@ -250,54 +250,55 @@ const EVENT_DATA = {
   ementa: [
     {
       categoria: 'Welcome Drinks',
+      compacto: true,
       itens: [
-        { nome: 'Mini chamuças veggie com chutney de manga' },
+        { nome: 'Mini chamuças veggie com chutney de manga', etiquetas: ['vegetariano'] },
         { nome: 'Mini tacos, 3 sabores: Carne, Atum e Salmão' },
         { nome: 'Tataki de atum' },
         { nome: 'Tapas de carpaccio de vitela' },
         { nome: 'Bolinhas de pata negra' },
-        { nome: 'Gamba torpedo com mayo de wasabi' },
+        { nome: 'Gamba torpedo com mayo de wasabi', etiquetas: ['marisco'] },
         { nome: 'Fresh spring rolls' },
         { nome: 'Tártaro de vitela' },
-        { nome: 'Tapas de sapateira' },
+        { nome: 'Tapas de sapateira', etiquetas: ['marisco'] },
         { nome: 'Bolinhas de rabo de boi' },
       ],
     },
     {
       categoria: 'Couvert',
       itens: [
-        { nome: 'Manteiga aromatizada com alho e coentros' },
+        { nome: 'Manteiga aromatizada com alho e coentros', etiquetas: ['vegetariano'] },
         { nome: 'Mousse de pato' },
-        { nome: 'Pão de massa mãe' },
-        { nome: 'Brioche' },
+        { nome: 'Pão de massa mãe', etiquetas: ['vegetariano'] },
+        { nome: 'Brioche', etiquetas: ['vegetariano'] },
       ],
     },
     {
       categoria: 'Sopas e Cremes',
       itens: [
-        { nome: 'Bisque de Lavagante' },
+        { nome: 'Bisque de Lavagante', etiquetas: ['marisco'] },
       ],
     },
     {
       categoria: 'Prato de Peixe',
       itens: [
-        { nome: 'Polvo, migas de batata doce e espinafres' },
+        { nome: 'Polvo, migas de batata doce e espinafres', etiquetas: ['marisco'] },
       ],
     },
     {
       categoria: 'Prato de Carne',
       itens: [
-        { nome: 'Bochechas de vitela em Porto com mousse de batata e queijo trufada' },
+        { nome: 'Bochechas de vitela em Porto com mousse de batata e queijo trufada', etiquetas: ['alcool'] },
       ],
     },
     {
       categoria: 'Sobremesas',
       itens: [
-        { nome: 'Tarte de limão merengada' },
+        { nome: 'Tarte de limão merengada', etiquetas: ['vegetariano'] },
         { nome: 'Semifrio de bolacha e caramelo' },
-        { nome: 'Suspiros, natas, frutos vermelhos e lima' },
-        { nome: 'Tiramisù de pistácio' },
-        { nome: 'Mil-folhas de doce de ovos e amêndoa' },
+        { nome: 'Suspiros, natas, frutos vermelhos e lima', etiquetas: ['vegetariano'] },
+        { nome: 'Tiramisù de pistácio', etiquetas: ['vegetariano', 'frutosSecos'] },
+        { nome: 'Mil-folhas de doce de ovos e amêndoa', etiquetas: ['vegetariano', 'frutosSecos'] },
       ],
     },
     {
@@ -305,15 +306,15 @@ const EVENT_DATA = {
       itens: [
         { opcao: 'Sopa', nome: 'Caldo Verde' },
         { opcao: 'Miniaturas Salgadas', nome: 'Mini pães com chouriço' },
-        { opcao: 'Miniaturas Doces', nome: 'Mini Churros com doce de leite' },
+        { opcao: 'Miniaturas Doces', nome: 'Mini Churros com doce de leite', etiquetas: ['vegetariano'] },
       ],
     },
     {
       categoria: 'Bar Aberto',
       itens: [
-        { opcao: 'Inclui', nome: 'Gin · Cerveja · Vinho · Sangria de Espumante e Maracujá · Sumo de Laranja · Águas · Refrigerantes' },
-        { opcao: 'Jantar', nome: 'Vinho · Sangria de Espumante e Maracujá · Cerveja · Sumo de Laranja · Águas · Refrigerantes' },
-        { opcao: 'Festa', nome: 'Gin Bluwer · Vodka Absolut · Whisky Jameson · Rum Havana · Cerveja · Sumo de Laranja · Águas · Refrigerantes' },
+        { opcao: 'Inclui', nome: 'Gin · Cerveja · Vinho · Sangria de Espumante e Maracujá · Sumo de Laranja · Águas · Refrigerantes', etiquetas: ['alcool'] },
+        { opcao: 'Jantar', nome: 'Vinho · Sangria de Espumante e Maracujá · Cerveja · Sumo de Laranja · Águas · Refrigerantes', etiquetas: ['alcool'] },
+        { opcao: 'Festa', nome: 'Gin Bluwer · Vodka Absolut · Whisky Jameson · Rum Havana · Cerveja · Sumo de Laranja · Águas · Refrigerantes', etiquetas: ['alcool'] },
       ],
     },
   ],
@@ -1074,6 +1075,26 @@ function JantarView() {
         {EVENT_DATA.ementa.map((cat) => (
           <section key={cat.categoria}>
             <div className="mb-2"><Ornament label={cat.categoria} /></div>
+            {cat.compacto ? (
+              <Card className="p-4 ring-gold/20">
+                <ul className="grid grid-cols-1 gap-x-4 gap-y-1.5 text-sm sm:grid-cols-2">
+                  {cat.itens.map((item) => (
+                    <li key={item.nome} className="flex items-start gap-2 leading-snug">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold/70" />
+                      <span>
+                        {item.nome}
+                        {item.etiquetas?.map((k) => {
+                          const e = EVENT_DATA.etiquetas[k];
+                          return e ? (
+                            <span key={k} className={cx('ml-1.5 inline-block rounded-full px-1.5 py-px align-middle text-[10px] font-medium ring-1', e.classe)}>{e.texto}</span>
+                          ) : null;
+                        })}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            ) : (
             <Card className="divide-y divide-white/5 p-0 ring-gold/20">
               {cat.itens.map((item) => (
                 <div key={item.nome} className="p-4">
@@ -1093,6 +1114,7 @@ function JantarView() {
                 </div>
               ))}
             </Card>
+            )}
           </section>
         ))}
       </div>
