@@ -93,6 +93,7 @@ import fotoFClaudia from './assets/candidatos/f-claudia.jpg';
 import fotoFFilipa from './assets/candidatos/f-filipa.jpg';
 import fotoFLucia from './assets/candidatos/f-lucia.jpg';
 import fotoFSofia from './assets/candidatos/f-sofia.jpg';
+import fotoFMarta from './assets/candidatos/f-marta.jpg';
 
 /* ----------------------------------------------------------------------------
  *  1) CONFIGURAÇÃO DO FIREBASE — cola aqui as chaves do teu projeto
@@ -297,6 +298,7 @@ const EVENT_DATA = {
       { id: 'f-claudia', nome: 'Cláudia Rodrigues', departamento: '', curiosidade: '', foto: fotoFClaudia },
       { id: 'f-filipa', nome: 'Filipa Magalhães', departamento: '', curiosidade: '', foto: fotoFFilipa },
       { id: 'f-lucia', nome: 'Lúcia Raposo', departamento: '', curiosidade: '', foto: fotoFLucia },
+      { id: 'f-marta', nome: 'Marta Leitão', departamento: '', curiosidade: '', foto: fotoFMarta },
       { id: 'f-sofia', nome: 'Sofia Borges', departamento: '', curiosidade: '', foto: fotoFSofia },
     ],
   },
@@ -322,7 +324,7 @@ const EVENT_DATA = {
   // Dados fictícios usados APENAS no modo demo (sem Firebase)
   demo: {
     pontos: { dragao: 120, tigre: 105, fenix: 135, carpa: 90, leao: 110 },
-    votos: { 'm-adam': 12, 'm-carlos': 18, 'm-diogo': 9, 'm-joao': 14, 'm-manuel': 10, 'm-nuno': 7, 'f-claudia': 16, 'f-filipa': 11, 'f-lucia': 13, 'f-sofia': 20 },
+    votos: { 'm-adam': 12, 'm-carlos': 18, 'm-diogo': 9, 'm-joao': 14, 'm-manuel': 10, 'm-nuno': 7, 'f-claudia': 16, 'f-filipa': 11, 'f-lucia': 13, 'f-marta': 15, 'f-sofia': 20 },
     definicoes: { votingOpen: true, showResults: true },
   },
 };
