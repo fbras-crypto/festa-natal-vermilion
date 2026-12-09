@@ -204,13 +204,13 @@ const EVENT_DATA = {
 
   // Mesas do Team Building — "id" não deve ter espaços nem acentos.
   // "cor" em hexadecimal; "emblema" é o caráter chinês da mesa (aparece nas cartas e no pódio).
-  // "membros" fica vazio até haver a lista final de jogadores de cada mesa.
+  // "membros" — composição das equipas (Figma "Composição das equipas · A4"). Aparecem no verso da carta.
   equipas: [
-    { id: 'dragao', nome: 'Dragão', emblema: '龍', cor: '#C9363A', membros: [] },
-    { id: 'tigre', nome: 'Tigre', emblema: '虎', cor: '#F59E0B', membros: [] },
-    { id: 'fenix', nome: 'Fénix', emblema: '鳳', cor: '#F472B6', membros: [] },
-    { id: 'carpa', nome: 'Carpa', emblema: '鯉', cor: '#60A5FA', membros: [] },
-    { id: 'leao', nome: 'Leão', emblema: '獅', cor: '#34D399', membros: [] },
+    { id: 'dragao', nome: 'Dragão', emblema: '龍', cor: '#C9363A', membros: ['André Rosendo', 'Carlos Hipólito', 'Cátia Lourenço', 'Gil Braga', 'Manuel Herédia', 'Pedro Sousa', 'Sofia Sabino'] },
+    { id: 'tigre', nome: 'Tigre', emblema: '虎', cor: '#F59E0B', membros: ['Adriana Gonçalves', 'Ana Carneiro', 'Cláudia Rodrigues', 'Diogo Lapa', 'Rodrigo Ramos', 'Sónia Teixeira'] },
+    { id: 'fenix', nome: 'Fénix', emblema: '鳳', cor: '#F472B6', membros: ['Debora Santos', 'Francisco Lourenço', 'João Ribeiro', 'Maria José Graça', 'Marta Leitão', 'Paulo Gonçalves', 'Sofia Borges'] },
+    { id: 'carpa', nome: 'Carpa', emblema: '鯉', cor: '#60A5FA', membros: ['Adam Li', 'Carlos Taveira', 'Cátia Inácio', 'Manuel Antunes', 'Mariana Gois', 'Raquel Sousa', 'Rita Moreira'] },
+    { id: 'leao', nome: 'Leão', emblema: '獅', cor: '#34D399', membros: ['Andreia Miranda', 'Bruna Afonso', 'Lúcia Raposo', 'Maike Tils', 'Maria Antonieta Leitão', 'Mónica Pinto', 'Nuno Oliveira'] },
   ],
 
   // Resumo do Team Building (aparece no topo do separador "Rondas")
@@ -876,6 +876,67 @@ function Leaderboard({ teams }) {
   );
 }
 
+// Carta de equipa que vira ao toque: frente = carta do Figma, verso = elementos da equipa
+function TeamFlipCard({ team: t, className }) {
+  const [virada, setVirada] = useState(false);
+  const membros = t.membros || [];
+  return (
+    <figure className={cx('text-center', className)}>
+      <button
+        type="button"
+        onClick={() => setVirada((v) => !v)}
+        aria-pressed={virada}
+        aria-label={virada ? `Ver a carta da equipa ${t.nome}` : `Ver os elementos da equipa ${t.nome}`}
+        className="block w-full [perspective:1000px] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-[10px]"
+      >
+        <div
+          className="relative aspect-[148/210] w-full transition-transform duration-500 [transform-style:preserve-3d] motion-reduce:transition-none"
+          style={{ transform: virada ? 'rotateY(180deg)' : 'none' }}
+        >
+          {/* Frente */}
+          <div className="absolute inset-0 [backface-visibility:hidden]" aria-hidden={virada}>
+            {TEAM_CARDS[t.id] ? (
+              <img
+                src={TEAM_CARDS[t.id]}
+                alt={`Carta da equipa ${t.nome}`}
+                width={1480}
+                height={2100}
+                loading="lazy"
+                draggable="false"
+                className="block h-full w-full rounded-[10px] bg-white"
+                style={{ boxShadow: '0 8px 18px rgba(46,31,31,.55)' }}
+              />
+            ) : (
+              <div className="flex h-full items-center justify-center rounded-[10px] bg-white">
+                <span className="font-hanzi text-5xl text-vermilion">{t.emblema}</span>
+              </div>
+            )}
+          </div>
+          {/* Verso */}
+          <div
+            className="absolute inset-0 flex flex-col rounded-[10px] bg-ivory-light p-2 [backface-visibility:hidden] [transform:rotateY(180deg)]"
+            style={{ boxShadow: '0 8px 18px rgba(46,31,31,.55)' }}
+            aria-hidden={!virada}
+          >
+            <div className="flex h-full flex-col items-center rounded-[6px] px-2 py-2.5 ring-1 ring-vermilion/70">
+              <span className="font-hanzi text-3xl leading-none text-vermilion">{t.emblema}</span>
+              <span className="mt-1 font-display text-[13px] uppercase tracking-[0.2em] text-vermilion">{t.nome}</span>
+              <span className="mt-0.5 text-[9px] uppercase tracking-[0.15em] text-graphite/50">{membros.length} elementos</span>
+              <div className="my-2 h-px w-10 bg-vermilion/40" />
+              <ul className="flex flex-1 flex-col justify-center gap-1 text-[11px] leading-tight text-graphite">
+                {membros.length > 0 ? membros.map((m) => <li key={m}>{m}</li>) : <li className="text-graphite/50">Equipa a anunciar</li>}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </button>
+      <figcaption className="mt-2 px-1 text-[11px] leading-snug text-mist/70">
+        {virada ? 'Toca para voltar à carta' : 'Toca na carta para ver a equipa'}
+      </figcaption>
+    </figure>
+  );
+}
+
 function TeamBuildingView({ teams }) {
   const [tab, setTab] = useState('pontuacao');
   const tb = EVENT_DATA.teamBuilding;
@@ -903,27 +964,7 @@ function TeamBuildingView({ teams }) {
             {EVENT_DATA.equipas.map((t, i) => {
               const sozinha = i === EVENT_DATA.equipas.length - 1 && EVENT_DATA.equipas.length % 2 === 1;
               return (
-                <figure key={t.id} className={cx('text-center', sozinha && 'col-span-2 mx-auto w-[calc(50%-6px)]')}>
-                  {TEAM_CARDS[t.id] ? (
-                    <img
-                      src={TEAM_CARDS[t.id]}
-                      alt={`Carta da equipa ${t.nome}`}
-                      width={1480}
-                      height={2100}
-                      loading="lazy"
-                      draggable="false"
-                      className="block h-auto w-full rounded-[10px] bg-white"
-                      style={{ boxShadow: '0 8px 18px rgba(46,31,31,.55)' }}
-                    />
-                  ) : (
-                    <div className="flex aspect-[148/210] items-center justify-center rounded-[10px] bg-white">
-                      <span className="font-hanzi text-5xl" style={{ color: t.cor }}>{t.emblema}</span>
-                    </div>
-                  )}
-                  <figcaption className="mt-2 px-1 text-[11px] leading-snug text-mist/70">
-                    {t.membros?.length > 0 ? t.membros.join(' · ') : '~8 jogadores'}
-                  </figcaption>
-                </figure>
+                <TeamFlipCard key={t.id} team={t} className={cx(sozinha && 'col-span-2 mx-auto w-[calc(50%-6px)]')} />
               );
             })}
           </div>
