@@ -147,7 +147,7 @@ const EVENT_DATA = {
     {
       hora: '14:30',
       titulo: 'Kick Off',
-      descricao: '14:30 Direção · 15:00 BU Mobilidade Internacional · 15:30 BU OPLS · 16:00 BU Vermilion Intelligent',
+      descricao: '14:30 Direção · 15:00 BU Mobilidade Internacional · 15:30 BU OPLS · 16:00 BU Vermilion Intelligence · André Rosendo',
       local: 'Teatro da Luz',
       icone: 'mic',
     },
