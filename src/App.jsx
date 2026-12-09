@@ -258,7 +258,7 @@ const EVENT_DATA = {
         { nome: 'Tapas de carpaccio de vitela' },
         { nome: 'Bolinhas de pata negra' },
         { nome: 'Gamba torpedo com mayo de wasabi', etiquetas: ['marisco'] },
-        { nome: 'Fresh spring rolls' },
+        { nome: 'Fresh spring rolls', etiquetas: ['vegetariano'] },
         { nome: 'Tártaro de vitela' },
         { nome: 'Tapas de sapateira', etiquetas: ['marisco'] },
         { nome: 'Bolinhas de rabo de boi' },
