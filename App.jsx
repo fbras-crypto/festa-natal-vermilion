@@ -74,6 +74,13 @@ import {
 // SVG exportados do Figma — ficam em src/assets/
 import lanternaSvg from './assets/lanterna.svg';
 import cartas15Svg from './assets/cartas-15.svg';
+// Cartas das equipas (Figma › "Cartas das equipas · Team Building · A5"), exportadas em SVG sem efeitos
+import cartaDragao from './assets/cartas-equipas/dragao.svg';
+import cartaTigre from './assets/cartas-equipas/tigre.svg';
+import cartaFenix from './assets/cartas-equipas/fenix.svg';
+import cartaCarpa from './assets/cartas-equipas/carpa.svg';
+import cartaLeao from './assets/cartas-equipas/leao.svg';
+const TEAM_CARDS = { dragao: cartaDragao, tigre: cartaTigre, fenix: cartaFenix, carpa: cartaCarpa, leao: cartaLeao };
 import logoBrancoSvg from './assets/logo-vermilion-branco.svg';
 
 /* ----------------------------------------------------------------------------
@@ -872,25 +879,33 @@ function TeamBuildingView({ teams }) {
       />
       <div className="mt-2">
         {tab === 'equipas' && (
-          <div className="animate-fade-up grid grid-cols-2 gap-3">
-            {EVENT_DATA.equipas.map((t, i) => (
-              <PlayingCard
-                key={t.id}
-                rank={t.emblema}
-                suit=""
-                crowns={false}
-                suitColor={t.cor}
-                className={cx('flex flex-col items-center py-6 text-center', i === EVENT_DATA.equipas.length - 1 && EVENT_DATA.equipas.length % 2 === 1 && 'col-span-2')}
-              >
-                <span className="font-hanzi text-5xl leading-none" style={{ color: t.cor }}>{t.emblema}</span>
-                <h3 className="mt-2 font-display text-xl text-ink">{t.nome}</h3>
-                {t.membros?.length > 0 ? (
-                  <p className="mt-1 text-[11px] text-ink/60">{t.membros.join(' · ')}</p>
-                ) : (
-                  <p className="mt-0.5 text-xs text-ink/50">~8 jogadores</p>
-                )}
-              </PlayingCard>
-            ))}
+          <div className="animate-fade-up grid grid-cols-2 gap-x-3 gap-y-4">
+            {EVENT_DATA.equipas.map((t, i) => {
+              const sozinha = i === EVENT_DATA.equipas.length - 1 && EVENT_DATA.equipas.length % 2 === 1;
+              return (
+                <figure key={t.id} className={cx('text-center', sozinha && 'col-span-2 mx-auto w-[calc(50%-6px)]')}>
+                  {TEAM_CARDS[t.id] ? (
+                    <img
+                      src={TEAM_CARDS[t.id]}
+                      alt={`Carta da equipa ${t.nome}`}
+                      width={1480}
+                      height={2100}
+                      loading="lazy"
+                      draggable="false"
+                      className="block h-auto w-full rounded-[10px] bg-white"
+                      style={{ boxShadow: '0 8px 18px rgba(46,31,31,.55)' }}
+                    />
+                  ) : (
+                    <div className="flex aspect-[148/210] items-center justify-center rounded-[10px] bg-white">
+                      <span className="font-hanzi text-5xl" style={{ color: t.cor }}>{t.emblema}</span>
+                    </div>
+                  )}
+                  <figcaption className="mt-2 px-1 text-[11px] leading-snug text-mist/70">
+                    {t.membros?.length > 0 ? t.membros.join(' · ') : '~8 jogadores'}
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
         )}
 
