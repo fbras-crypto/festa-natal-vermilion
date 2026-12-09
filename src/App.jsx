@@ -291,14 +291,6 @@ const EVENT_DATA = {
       ],
     },
     {
-      categoria: 'Ceia',
-      itens: [
-        { opcao: 'Sopa', nome: 'Caldo Verde' },
-        { opcao: 'Miniaturas Salgadas', nome: 'Mini pães com chouriço' },
-        { opcao: 'Miniaturas Doces', nome: 'Mini Churros com doce de leite' },
-      ],
-    },
-    {
       categoria: 'Sobremesas',
       itens: [
         { nome: 'Tarte de limão merengada' },
@@ -306,6 +298,14 @@ const EVENT_DATA = {
         { nome: 'Suspiros, natas, frutos vermelhos e lima' },
         { nome: 'Tiramisù de pistácio' },
         { nome: 'Mil-folhas de doce de ovos e amêndoa' },
+      ],
+    },
+    {
+      categoria: 'Ceia',
+      itens: [
+        { opcao: 'Sopa', nome: 'Caldo Verde' },
+        { opcao: 'Miniaturas Salgadas', nome: 'Mini pães com chouriço' },
+        { opcao: 'Miniaturas Doces', nome: 'Mini Churros com doce de leite' },
       ],
     },
     {
