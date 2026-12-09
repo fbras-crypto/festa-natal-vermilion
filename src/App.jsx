@@ -249,36 +249,71 @@ const EVENT_DATA = {
   // Ementa do jantar
   ementa: [
     {
-      categoria: 'Entradas / Couvert',
+      categoria: 'Welcome Drinks',
       itens: [
-        { nome: 'Pão regional, manteiga e azeite aromatizado', descricao: 'Seleção de pães quentes da padaria.', etiquetas: ['vegetariano'] },
-        { nome: 'Creme de castanha', descricao: 'Com crocante de presunto e cebolinho.', etiquetas: ['semGluten'] },
-        { nome: 'Salada de queijo de cabra e figos', descricao: 'Mel, nozes caramelizadas e rúcula.', etiquetas: ['vegetariano', 'frutosSecos'] },
+        { nome: 'Mini chamuças veggie com chutney de manga' },
+        { nome: 'Mini tacos, 3 sabores: Carne, Atum e Salmão' },
+        { nome: 'Tataki de atum' },
+        { nome: 'Tapas de carpaccio de vitela' },
+        { nome: 'Bolinhas de pata negra' },
+        { nome: 'Gamba torpedo com mayo de wasabi' },
+        { nome: 'Fresh spring rolls' },
+        { nome: 'Tártaro de vitela' },
+        { nome: 'Tapas de sapateira' },
+        { nome: 'Bolinhas de rabo de boi' },
       ],
     },
     {
-      categoria: 'Prato Principal',
+      categoria: 'Couvert',
       itens: [
-        { opcao: 'Carne', nome: 'Lombo de vitela com molho de vinho do Porto', descricao: 'Puré trufado e legumes salteados.', etiquetas: ['semGluten', 'alcool'] },
-        { opcao: 'Peixe', nome: 'Bacalhau confitado com broa', descricao: 'Grão, espinafres e azeite de alho.', etiquetas: [] },
-        { opcao: 'Vegetariano / Vegano', nome: 'Wellington de cogumelos e castanha', descricao: 'Com redução de frutos vermelhos.', etiquetas: ['vegano', 'frutosSecos'] },
+        { nome: 'Manteiga aromatizada com alho e coentros' },
+        { nome: 'Mousse de pato' },
+        { nome: 'Pão de massa mãe' },
+        { nome: 'Brioche' },
+      ],
+    },
+    {
+      categoria: 'Sopas e Cremes',
+      itens: [
+        { nome: 'Bisque de Lavagante' },
+      ],
+    },
+    {
+      categoria: 'Prato de Peixe',
+      itens: [
+        { nome: 'Polvo, migas de batata doce e espinafres' },
+      ],
+    },
+    {
+      categoria: 'Prato de Carne',
+      itens: [
+        { nome: 'Bochechas de vitela em Porto com mousse de batata e queijo trufada' },
+      ],
+    },
+    {
+      categoria: 'Ceia',
+      itens: [
+        { opcao: 'Sopa', nome: 'Caldo Verde' },
+        { opcao: 'Miniaturas Salgadas', nome: 'Mini pães com chouriço' },
+        { opcao: 'Miniaturas Doces', nome: 'Mini Churros com doce de leite' },
       ],
     },
     {
       categoria: 'Sobremesas',
       itens: [
-        { nome: 'Rabanadas com creme de ovos', descricao: 'A tradição em versão gourmet.', etiquetas: ['vegetariano'] },
-        { nome: 'Tronco de Natal de chocolate', descricao: 'Chocolate negro e avelã.', etiquetas: ['vegetariano', 'frutosSecos'] },
-        { nome: 'Salada de frutas da época', descricao: 'Leve e fresca.', etiquetas: ['vegano', 'semGluten', 'semLactose'] },
+        { nome: 'Tarte de limão merengada' },
+        { nome: 'Semifrio de bolacha e caramelo' },
+        { nome: 'Suspiros, natas, frutos vermelhos e lima' },
+        { nome: 'Tiramisù de pistácio' },
+        { nome: 'Mil-folhas de doce de ovos e amêndoa' },
       ],
     },
     {
-      categoria: 'Bebidas',
+      categoria: 'Bar Aberto',
       itens: [
-        { nome: 'Vinho tinto e branco (Douro)', descricao: 'Seleção da casa.', etiquetas: ['alcool'] },
-        { nome: 'Espumante para o brinde', descricao: 'No momento da Gala.', etiquetas: ['alcool'] },
-        { nome: 'Águas, refrigerantes e sumos naturais', descricao: 'À discrição durante o jantar.', etiquetas: ['vegano'] },
-        { nome: 'Café e chá', descricao: 'Servidos com a sobremesa.', etiquetas: ['vegano'] },
+        { opcao: 'Inclui', nome: 'Gin · Cerveja · Vinho · Sangria de Espumante e Maracujá · Sumo de Laranja · Águas · Refrigerantes' },
+        { opcao: 'Jantar', nome: 'Vinho · Sangria de Espumante e Maracujá · Cerveja · Sumo de Laranja · Águas · Refrigerantes' },
+        { opcao: 'Festa', nome: 'Gin Bluwer · Vodka Absolut · Whisky Jameson · Rum Havana · Cerveja · Sumo de Laranja · Águas · Refrigerantes' },
       ],
     },
   ],
