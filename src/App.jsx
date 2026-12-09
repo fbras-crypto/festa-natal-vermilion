@@ -953,7 +953,7 @@ function TeamBuildingView({ teams }) {
         value={tab}
         onChange={setTab}
         tabs={[
-          { id: 'equipas', label: 'Mesas' },
+          { id: 'equipas', label: 'Equipas' },
           { id: 'provas', label: 'Rondas' },
           { id: 'pontuacao', label: 'Pontuação' },
         ]}
