@@ -146,9 +146,9 @@ const EVENT_DATA = {
       icone: 'gift',
     },
     {
-      hora: '14:30',
+      hora: '14:15',
       titulo: 'Kick Off',
-      descricao: '14:30 Direção · 15:00 BU Mobilidade Internacional · 15:30 BU OPLS · 16:00 BU Vermilion Intelligence · André Rosendo',
+      descricao: '14:15 CEO · 14:45 BU Mobilidade Internacional · 15:15 BU OPLS · 15:45 BU Vermilion Intelligence · 16:15 Founder',
       local: 'Teatro da Luz',
       icone: 'mic',
     },
@@ -726,6 +726,19 @@ function Ornament({ label }) {
 
 const CHINESE_NUMERALS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
+/* Letreiro néon "avariado", como os placares luminosos das ruas de Macau */
+function NeonText({ text, broken = [], className }) {
+  return (
+    <span className={cx('neon-macau neon-buzz', className)}>
+      {[...text].map((ch, i) => (
+        <span key={i} className={broken.includes(i) ? 'neon-broken' : undefined} style={broken.includes(i) ? { animationDelay: `${(i % 5) * 0.6}s` } : undefined}>
+          {ch}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 const AGENDA_ICONS = { gift: Gift, swords: Swords, clock: Clock, dinner: UtensilsCrossed, crown: Crown, sparkles: Sparkles, mic: Mic, coffee: Coffee, music: Music, moon: Moon };
 
 // Converte "HH:MM" em minutos; horas antes das 06:00 contam como depois da meia-noite da mesma festa
@@ -776,8 +789,8 @@ function AgendaView() {
           <img src={cartas15Svg} alt="Cartas 1 e 5 — 15 anos Vermilion" className="mx-auto -mt-1 w-44" style={{ filter: 'drop-shadow(0 2px 5px rgba(46,31,31,.55))' }} draggable="false" />
           <p className="eyebrow mt-1 text-[11px] text-mist">{evento.empresa} apresenta</p>
           <h1 className="title-macau mt-2 text-[34px]">
-            <span className="block text-lg text-mist">Bem-vindos à</span>
-            <span className="neon-gold">{evento.nome}</span>
+            <NeonText text="Bem-vindos à" broken={[4]} className="block text-lg" />
+            <NeonText text={evento.nome} broken={[2, 10]} />
           </h1>
           <div className="mt-3 flex items-center justify-center gap-2">
             <MahjongTile char="發" />
