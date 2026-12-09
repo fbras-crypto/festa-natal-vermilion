@@ -207,7 +207,7 @@ const EVENT_DATA = {
   // "membros" — composição das equipas (Figma "Composição das equipas · A4"). Aparecem no verso da carta.
   equipas: [
     { id: 'dragao', nome: 'Dragão', emblema: '龍', cor: '#C9363A', membros: ['André Rosendo', 'Carlos Hipólito', 'Cátia Lourenço', 'Gil Braga', 'Manuel Herédia', 'Pedro Sousa', 'Sofia Sabino'] },
-    { id: 'tigre', nome: 'Tigre', emblema: '虎', cor: '#F59E0B', membros: ['Adriana Gonçalves', 'Ana Carneiro', 'Cláudia Rodrigues', 'Diogo Lapa', 'Rodrigo Ramos', 'Sónia Teixeira'] },
+    { id: 'tigre', nome: 'Tigre', emblema: '虎', cor: '#F59E0B', membros: ['Adriana Gonçalves', 'Ana Carneiro', 'Cláudia Rodrigues', 'Diogo Lapa', 'Rodrigo Ramos', 'Sónia Teixeira', 'Tiago Gonçalves'] },
     { id: 'fenix', nome: 'Fénix', emblema: '鳳', cor: '#F472B6', membros: ['Debora Santos', 'Francisco Lourenço', 'João Ribeiro', 'Maria José Graça', 'Marta Leitão', 'Paulo Gonçalves', 'Sofia Borges'] },
     { id: 'carpa', nome: 'Carpa', emblema: '鯉', cor: '#60A5FA', membros: ['Adam Li', 'Carlos Taveira', 'Cátia Inácio', 'Manuel Antunes', 'Mariana Gois', 'Raquel Sousa', 'Rita Moreira'] },
     { id: 'leao', nome: 'Leão', emblema: '獅', cor: '#34D399', membros: ['Andreia Miranda', 'Bruna Afonso', 'Lúcia Raposo', 'Maike Tils', 'Maria Antonieta Leitão', 'Mónica Pinto', 'Nuno Oliveira'] },
