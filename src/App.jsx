@@ -82,6 +82,17 @@ import cartaCarpa from './assets/cartas-equipas/carpa.svg';
 import cartaLeao from './assets/cartas-equipas/leao.svg';
 const TEAM_CARDS = { dragao: cartaDragao, tigre: cartaTigre, fenix: cartaFenix, carpa: cartaCarpa, leao: cartaLeao };
 import logoBrancoSvg from './assets/logo-vermilion-branco.svg';
+// Fotos dos candidatos Mister & Miss (recortadas em quadrado, 400 × 400 px)
+import fotoMAdam from './assets/candidatos/m-adam.jpg';
+import fotoMCarlos from './assets/candidatos/m-carlos.jpg';
+import fotoMDiogo from './assets/candidatos/m-diogo.jpg';
+import fotoMJoao from './assets/candidatos/m-joao.jpg';
+import fotoMManuel from './assets/candidatos/m-manuel.jpg';
+import fotoMNuno from './assets/candidatos/m-nuno.jpg';
+import fotoFClaudia from './assets/candidatos/f-claudia.jpg';
+import fotoFFilipa from './assets/candidatos/f-filipa.jpg';
+import fotoFLucia from './assets/candidatos/f-lucia.jpg';
+import fotoFSofia from './assets/candidatos/f-sofia.jpg';
 
 /* ----------------------------------------------------------------------------
  *  1) CONFIGURAÇÃO DO FIREBASE — cola aqui as chaves do teu projeto
@@ -268,16 +279,18 @@ const EVENT_DATA = {
   // sem foto, aparece um avatar com as iniciais.
   candidatos: {
     mister: [
-      { id: 'm-tiago', nome: 'Tiago Lopes', departamento: 'CipleMaster', curiosidade: 'Sabe dançar kizomba melhor do que fala inglês (e é professor de inglês).', foto: '' },
-      { id: 'm-bruno', nome: 'Bruno Costa', departamento: 'UPP Partners', curiosidade: 'Já correu uma maratona vestido de Pai Natal.', foto: '' },
-      { id: 'm-miguel', nome: 'Miguel Santos', departamento: 'OK Student', curiosidade: 'Colecionador de canecas de 23 países diferentes.', foto: '' },
-      { id: 'm-diogo', nome: 'Diogo Fernandes', departamento: 'IT', curiosidade: 'Resolve um cubo de Rubik em menos de 1 minuto.', foto: '' },
+      { id: 'm-adam', nome: 'Adam Li', departamento: '', curiosidade: '', foto: fotoMAdam },
+      { id: 'm-carlos', nome: 'Carlos Hipólito', departamento: '', curiosidade: '', foto: fotoMCarlos },
+      { id: 'm-diogo', nome: 'Diogo Lapa', departamento: '', curiosidade: '', foto: fotoMDiogo },
+      { id: 'm-joao', nome: 'João Ribeiro', departamento: '', curiosidade: '', foto: fotoMJoao },
+      { id: 'm-manuel', nome: 'Manuel Herédia', departamento: '', curiosidade: '', foto: fotoMManuel },
+      { id: 'm-nuno', nome: 'Nuno Oliveira', departamento: '', curiosidade: '', foto: fotoMNuno },
     ],
     miss: [
-      { id: 'f-marta', nome: 'Marta Sousa', departamento: 'Marketing', curiosidade: 'Faz o melhor arroz-doce do grupo — está comprovado.', foto: '' },
-      { id: 'f-sofia', nome: 'Sofia Martins', departamento: 'OPLS', curiosidade: 'Fala 4 línguas e está a aprender a 5.ª.', foto: '' },
-      { id: 'f-rita', nome: 'Rita Gomes', departamento: 'Micillic', curiosidade: 'Já cantou karaoke num barco no Douro.', foto: '' },
-      { id: 'f-leonor', nome: 'Leonor Correia', departamento: 'Business Development', curiosidade: 'Nunca perdeu um jogo de Monopoly. Nunca.', foto: '' },
+      { id: 'f-claudia', nome: 'Cláudia Rodrigues', departamento: '', curiosidade: '', foto: fotoFClaudia },
+      { id: 'f-filipa', nome: 'Filipa Magalhães', departamento: '', curiosidade: '', foto: fotoFFilipa },
+      { id: 'f-lucia', nome: 'Lúcia Raposo', departamento: '', curiosidade: '', foto: fotoFLucia },
+      { id: 'f-sofia', nome: 'Sofia Borges', departamento: '', curiosidade: '', foto: fotoFSofia },
     ],
   },
 
@@ -302,7 +315,7 @@ const EVENT_DATA = {
   // Dados fictícios usados APENAS no modo demo (sem Firebase)
   demo: {
     pontos: { dragao: 120, tigre: 105, fenix: 135, carpa: 90, leao: 110 },
-    votos: { 'm-tiago': 12, 'm-bruno': 18, 'm-miguel': 9, 'm-diogo': 14, 'f-marta': 16, 'f-sofia': 11, 'f-rita': 20, 'f-leonor': 7 },
+    votos: { 'm-adam': 12, 'm-carlos': 18, 'm-diogo': 9, 'm-joao': 14, 'm-manuel': 10, 'm-nuno': 7, 'f-claudia': 16, 'f-filipa': 11, 'f-lucia': 13, 'f-sofia': 20 },
     definicoes: { votingOpen: true, showResults: true },
   },
 };
