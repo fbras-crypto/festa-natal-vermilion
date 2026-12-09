@@ -708,7 +708,7 @@ function AgendaView() {
         </div>
 
         <div className="frame-double relative mt-2 rounded-2xl px-5 pb-5 pt-4 text-center">
-          <img src={cartas15Svg} alt="Cartas 1 e 5 — 15 anos Vermilion" className="mx-auto -mt-1 w-44" draggable="false" />
+          <img src={cartas15Svg} alt="Cartas 1 e 5 — 15 anos Vermilion" className="mx-auto -mt-1 w-44" style={{ filter: 'drop-shadow(0 2px 5px rgba(46,31,31,.55))' }} draggable="false" />
           <p className="eyebrow mt-1 text-[11px] text-mist">{evento.empresa} apresenta</p>
           <h1 className="title-macau mt-2 text-[34px]">
             <span className="block text-lg text-mist">Bem-vindos à</span>
