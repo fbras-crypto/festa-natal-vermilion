@@ -728,11 +728,26 @@ const CHINESE_NUMERALS = ['一', '二', '三', '四', '五', '六', '七', '八'
 function NeonText({ text, broken = [], className }) {
   return (
     <span className={cx('neon-macau neon-buzz', className)}>
-      {[...text].map((ch, i) => (
-        <span key={i} className={broken.includes(i) ? 'neon-broken' : undefined} style={broken.includes(i) ? { animationDelay: `${(i % 5) * 0.6}s` } : undefined}>
-          {ch}
-        </span>
-      ))}
+      {/* Cada palavra fica inteira (whitespace-nowrap): as letras "avariadas" são inline-block
+          e, sem isto, o browser podia partir a palavra a meio (ex.: "NA / TAL"). */}
+      {text.split(' ').map((word, w, words) => {
+        const start = words.slice(0, w).reduce((n, wd) => n + wd.length + 1, 0);
+        return (
+          <React.Fragment key={w}>
+            {w > 0 && ' '}
+            <span className="whitespace-nowrap">
+              {[...word].map((ch, j) => {
+                const i = start + j;
+                return (
+                  <span key={i} className={broken.includes(i) ? 'neon-broken' : undefined} style={broken.includes(i) ? { animationDelay: `${(i % 5) * 0.6}s` } : undefined}>
+                    {ch}
+                  </span>
+                );
+              })}
+            </span>
+          </React.Fragment>
+        );
+      })}
     </span>
   );
 }
