@@ -88,7 +88,6 @@ import fotoMCarlos from './assets/candidatos/m-carlos.jpg';
 import fotoMDiogo from './assets/candidatos/m-diogo.jpg';
 import fotoMJoao from './assets/candidatos/m-joao.jpg';
 import fotoMManuel from './assets/candidatos/m-manuel.jpg';
-import fotoMNuno from './assets/candidatos/m-nuno.jpg';
 import fotoFClaudia from './assets/candidatos/f-claudia.jpg';
 import fotoFFilipa from './assets/candidatos/f-filipa.jpg';
 import fotoFLucia from './assets/candidatos/f-lucia.jpg';
@@ -328,7 +327,6 @@ const EVENT_DATA = {
       { id: 'm-diogo', nome: 'Diogo Lapa', departamento: '', curiosidade: '', foto: fotoMDiogo },
       { id: 'm-joao', nome: 'João Ribeiro', departamento: '', curiosidade: '', foto: fotoMJoao },
       { id: 'm-manuel', nome: 'Manuel Herédia', departamento: '', curiosidade: '', foto: fotoMManuel },
-      { id: 'm-nuno', nome: 'Nuno Oliveira', departamento: '', curiosidade: '', foto: fotoMNuno },
     ],
     miss: [
       { id: 'f-claudia', nome: 'Cláudia Rodrigues', departamento: '', curiosidade: '', foto: fotoFClaudia },
@@ -360,7 +358,7 @@ const EVENT_DATA = {
   // Dados fictícios usados APENAS no modo demo (sem Firebase)
   demo: {
     pontos: { dragao: 120, tigre: 105, fenix: 135, carpa: 90, leao: 110 },
-    votos: { 'm-adam': 12, 'm-carlos': 18, 'm-diogo': 9, 'm-joao': 14, 'm-manuel': 10, 'm-nuno': 7, 'f-claudia': 16, 'f-filipa': 11, 'f-lucia': 13, 'f-marta': 15, 'f-sofia': 20 },
+    votos: { 'm-adam': 12, 'm-carlos': 18, 'm-diogo': 9, 'm-joao': 14, 'm-manuel': 10, 'f-claudia': 16, 'f-filipa': 11, 'f-lucia': 13, 'f-marta': 15, 'f-sofia': 20 },
     definicoes: { votingOpen: true, showResults: true },
   },
 };
